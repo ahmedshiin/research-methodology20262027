@@ -155,7 +155,7 @@ Figure~\ref{fig:hands} shows the four landmarks chosen by each method. The greed
 \section{\uppercase{Conclusions}}
 \label{sec:conclusion}
 
-We showed that choosing MediaPipe landmarks with a wrapper method (greedy forward selection) works better than choosing them by hand for static gestures. Eight well-chosen landmarks are enough to reach the accuracy of the full hand, and the best small subsets we found place one landmark near the tip of each finger. In future work, we would like to test this pattern directly (for example, the five fingertips against five landmarks on fewer fingers), repeat the selection several times, tune the classifiers, and apply the same method to dynamic gestures.
+We studied whether an automatic selection of MediaPipe landmarks can replace the manual choice of \cite{GilMartin2025}, and which landmarks matter for static gestures. On the 33 classes of HaGRIDv2, greedy forward selection was the best method in all cases: eight landmarks reach the accuracy of the full hand (94.7\% vs.\ 94.6\% with the SVM), and with four landmarks it is 11 points more accurate than the manual choice. This confirms H1, although only for the wrapper method, since mutual information was even worse than random subsets with four landmarks. H2 is also confirmed: the wrist gives no information after normalization, and the best small subsets place one landmark near the tip of each finger. In future work, we would like to test this pattern directly (for example, the five fingertips against five landmarks on fewer fingers), repeat the selection several times, tune the classifiers, and apply the same method to dynamic gestures.
 
 \bibliographystyle{apalike}
 {\small

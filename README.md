@@ -25,8 +25,9 @@ and are the useful landmarks different for static gestures?
 | Greedy forward selection | **90.0 %** | **93.6 %** | **94.7 %** |
 | All 21 landmarks | 94.6 % | | |
 
-Eight landmarks chosen by greedy selection match the full skeleton, and the best subsets contain one
-landmark per finger. Full results are in `results/` and in the paper.
+Eight landmarks chosen by greedy selection match the full skeleton, and the best subsets we found place
+one landmark near the tip of each finger (an observation, not a hypothesis tested directly).
+Full results are in `results/` and in the paper.
 
 ## Repository structure
 

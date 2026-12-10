@@ -27,7 +27,7 @@
 
 \keywords{Hand Gesture Recognition, MediaPipe Landmarks, Feature Selection.}
 
-\abstract{MediaPipe describes a hand with 21 landmarks. Previous work showed that four or six landmarks, chosen by hand, are almost enough to recognize dynamic gestures. We study whether choosing the landmarks automatically from data works better, and which landmarks matter for static gestures. On 33 static gesture classes of the HaGRIDv2 dataset, we compare three automatic selection methods with the manual choice of previous work and with random choices, using an SVM and a Random Forest. With the best method, eight landmarks give the same accuracy as all 21 (94.7\% vs.\ 94.6\%), and four landmarks are 11 points more accurate than the manual choice. The best subsets contain one landmark on each finger, while the manual choice includes the wrist, which is useless for static gestures.}
+\abstract{MediaPipe describes a hand with 21 landmarks. Previous work showed that four or six landmarks, chosen by hand, are almost enough to recognize dynamic gestures. We study whether choosing the landmarks automatically from data works better, and which landmarks matter for static gestures. On 33 static gesture classes of the HaGRIDv2 dataset, we compare three automatic selection methods with the manual choice of previous work and with random choices, using an SVM and a Random Forest. With the best method, eight landmarks give the same accuracy as all 21 (94.7\% vs.\ 94.6\%), and four landmarks are 11 points more accurate than the manual choice. The best subsets we found place one landmark near the tip of each finger, while the manual choice includes the wrist, which is useless for static gestures.}
 
 \onecolumn \maketitle \normalsize \setcounter{footnote}{0} \vfill
 
@@ -130,7 +130,7 @@ Two results are surprising. First, the manual subset with four landmarks is not 
 
 \subsection{Selected Landmarks}
 
-Figure~\ref{fig:hands} shows the four landmarks chosen by each method. The greedy selection takes one landmark on four different fingers. The Random Forest and the manual selection cover three fingers, and mutual information only two. Methods that cover more fingers are more accurate. When the greedy selection adds a fifth landmark, it chooses the ring fingertip, so that every finger is covered; after that, adding more landmarks improves the validation accuracy by less than 3 points.
+Figure~\ref{fig:hands} shows the four landmarks chosen by each method. The greedy selection takes one landmark on four different fingers. The Random Forest and the manual selection cover three fingers, and mutual information only two. In our experiments, the subsets that cover more fingers tend to be more accurate. Covering every finger is not sufficient, however: one random six-landmark subset covers the five fingers, mostly with points at the base of the fingers, and reaches only 80.7\% with the SVM. When the greedy selection adds a fifth landmark, it chooses the ring fingertip, so that every finger is covered; after that, adding more landmarks improves the validation accuracy by less than 3 points.
 
 \begin{figure*}[t]
   \centering
@@ -145,17 +145,17 @@ Figure~\ref{fig:hands} shows the four landmarks chosen by each method. The greed
 
 \textbf{H1 is confirmed.} Automatic selection is more accurate than manual selection, especially when very few landmarks are used.
 
-\textbf{H2 is confirmed.} The manual four-landmark subset includes the wrist, which is always at $(0,0)$ after normalization. It therefore contains only three useful landmarks, which explains why it does not beat random subsets. For static gestures, what matters is to have information on every finger. For example, the greedy method chooses the little finger second, while \cite{GilMartin2025} did not use it because it moves little in dynamic gestures. Static gestures such as ``rock'' or ``call'' are precisely recognized by this finger.
+\textbf{H2 is confirmed.} The manual four-landmark subset includes the wrist, which is always at $(0,0)$ after normalization. It therefore contains only three useful landmarks, which explains why it does not beat random subsets. For static gestures, our results suggest that what matters is to have information near the tip of every finger. For example, the greedy method chooses the little finger second, while \cite{GilMartin2025} did not use it because it moves little in dynamic gestures. Static gestures such as ``rock'' or ``call'' are precisely recognized by this finger.
 
 \textbf{Why mutual information fails.} This method scores each landmark separately. It selects neighboring points on the middle and ring fingers, which give almost the same information, and no point on the thumb. This is a known weakness of filter methods \cite{Guyon2003}: a landmark that is not very useful alone can be very useful together with others.
 
-\textbf{Limitations.} We did not tune the classifiers, we ran the selection only once, we did not know whether each hand is a left or a right hand, and we only compared with dynamic gestures through the results of \cite{GilMartin2025}, not with our own experiments.
+\textbf{Limitations.} We did not tune the classifiers, we ran the selection only once, we did not know whether each hand is a left or a right hand, and we only compared with dynamic gestures through the results of \cite{GilMartin2025}, not with our own experiments. Finally, the ``one landmark per finger'' pattern is an observation on the selected subsets, not a hypothesis we tested directly.
 
 % =====================================================================
 \section{\uppercase{Conclusions}}
 \label{sec:conclusion}
 
-We showed that choosing MediaPipe landmarks automatically works better than choosing them by hand for static gestures. Eight well-chosen landmarks are enough to reach the accuracy of the full hand, and the best small subsets contain one landmark per finger. In future work, we would like to repeat the selection several times, tune the classifiers, and apply the same method to dynamic gestures.
+We showed that choosing MediaPipe landmarks automatically works better than choosing them by hand for static gestures. Eight well-chosen landmarks are enough to reach the accuracy of the full hand, and the best small subsets we found place one landmark near the tip of each finger. In future work, we would like to test this pattern directly (for example, the five fingertips against five landmarks on fewer fingers), repeat the selection several times, tune the classifiers, and apply the same method to dynamic gestures.
 
 \bibliographystyle{apalike}
 {\small

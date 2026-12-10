@@ -1,0 +1,164 @@
+\documentclass[a4paper,twoside]{article}
+
+\usepackage{epsfig}
+\usepackage{subcaption}
+\usepackage{calc}
+\usepackage{amssymb}
+\usepackage{amstext}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{multicol}
+\usepackage{pslatex}
+\usepackage{apalike}
+\usepackage{algorithm2e}
+\usepackage[bottom]{footmisc}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{SCITEPRESS}     % Please add other packages that you may need BEFORE the SCITEPRESS.sty package.
+
+\begin{document}
+
+\title{One Landmark per Finger: Selecting MediaPipe Hand Landmarks for Static Gesture Recognition}
+
+\author{\authorname{Ahmed Benmalek\sup{1} and Alexis Mouroux\sup{1}}
+\affiliation{\sup{1}Universit\'e Jean Monnet Saint-\'Etienne, Saint-\'Etienne, France}
+\email{\{ahmed.benmalek, alexis.mouroux\}@etu.univ-st-etienne.fr}
+}
+
+\keywords{Hand Gesture Recognition, MediaPipe Landmarks, Feature Selection.}
+
+\abstract{MediaPipe describes a hand with 21 landmarks. Previous work showed that four or six landmarks, chosen by hand, are almost enough to recognize dynamic gestures. We study whether choosing the landmarks automatically from data works better, and which landmarks matter for static gestures. On 33 static gesture classes of the HaGRIDv2 dataset, we compare three automatic selection methods with the manual choice of previous work and with random choices, using an SVM and a Random Forest. With the best method, eight landmarks give the same accuracy as all 21 (94.7\% vs.\ 94.6\%), and four landmarks are 11 points more accurate than the manual choice. The best subsets contain one landmark on each finger, while the manual choice includes the wrist, which is useless for static gestures.}
+
+\onecolumn \maketitle \normalsize \setcounter{footnote}{0} \vfill
+
+% =====================================================================
+\section{\uppercase{Introduction}}
+\label{sec:introduction}
+
+Hand gesture recognition lets people control a computer or a game without touching it. A simple and fast approach is to first detect the hand skeleton with MediaPipe Hands \cite{Zhang2020}, which gives the positions of 21 points (landmarks) on the hand, and then to classify the gesture from these positions.
+
+\cite{GilMartin2025} showed that it is not necessary to use all 21 landmarks: with only six landmarks (the wrist and the five fingertips) or four landmarks (the wrist and the tips of the thumb, index and middle finger), the accuracy on dynamic gestures stays close to the accuracy with all landmarks. Using fewer landmarks makes the model smaller and faster. However, these landmarks were chosen by hand, and only for dynamic gestures. The authors suggest testing their approach on datasets with more varied gestures as future work.
+
+In this paper, we answer the following research question: \emph{can an automatic, data-driven selection find better landmarks than the manual selection, and are the useful landmarks different for static gestures?} We test two hypotheses:
+
+\begin{itemize}
+\item \textbf{H1.} With the same number of landmarks, automatic selection is at least as accurate as the manual selection of \cite{GilMartin2025}.
+\item \textbf{H2.} For static gestures, the useful landmarks are on the fingers, not on the wrist, so the manual subsets designed for dynamic gestures do not work as well.
+\end{itemize}
+
+% =====================================================================
+\section{\uppercase{Related Work}}
+\label{sec:related}
+
+MediaPipe Hands \cite{Zhang2020} detects 21 landmarks per hand in real time. \cite{GilMartin2025} used these landmarks to recognize the 13 dynamic gestures of the IPN Hand dataset \cite{BenitezGarcia2021}. They obtained 84.66\% accuracy with all landmarks, and 82.15\% and 81.46\% with their six- and four-landmark subsets. For static gestures, HaGRID \cite{Kapitanov2024} and its second version HaGRIDv2 \cite{Nuzhdin2024} contain more than one million images of 33 gestures performed by many different people, and provide the MediaPipe landmarks of each hand.
+
+Choosing a small set of useful input variables is called feature selection \cite{Guyon2003}. There are three main families of methods: \emph{filters} give a score to each variable separately; \emph{embedded} methods use the importance computed by a model, for example a Random Forest \cite{Breiman2001}; \emph{wrappers} test many subsets with the classifier and keep the best one \cite{Kohavi1997}.
+
+% =====================================================================
+\section{\uppercase{Method}}
+\label{sec:method}
+
+\subsection{Data}
+
+We use the landmark annotations of HaGRIDv2. We keep the 33 gesture classes, only the hand that performs the gesture, and only complete skeletons. The dataset is already split into train, validation and test sets with different people in each set, so the model is always tested on people it has never seen. To limit the computation time, we randomly keep 2,000 hands per class in each set (66,000 hands per set).
+
+\subsection{Normalization}
+
+Each landmark $p_i = (x_i, y_i)$ is moved so that the wrist $p_0$ is at the origin, and divided by the distance between the wrist and the base of the middle finger $p_9$:
+\begin{equation}\label{eq:norm}
+p'_i = \frac{p_i - p_0}{\lVert p_9 - p_0 \rVert}.
+\end{equation}
+This way, the position of the hand in the image and its distance to the camera do not matter. Note that the wrist is then always at $(0,0)$: \emph{for static gestures, the wrist gives no information}.
+
+\subsection{Landmark Selection Methods}
+
+For each number of landmarks $k \in \{4, 6, 8\}$, we compare:
+
+\begin{itemize}
+\item \textbf{Manual:} the subsets of \cite{GilMartin2025} (only for $k=4$ and $k=6$).
+\item \textbf{Mutual information (filter):} the $k$ landmarks that are individually the most related to the gesture class.
+\item \textbf{Random Forest importance (embedded):} the $k$ landmarks that a Random Forest uses the most.
+\item \textbf{Greedy forward selection (wrapper):} we start with no landmark and add, one at a time, the landmark that most improves the accuracy on the validation set.
+\item \textbf{Random:} five random subsets, as a baseline. A good method must do better than chance.
+\item \textbf{All:} the 21 landmarks, as a reference.
+\end{itemize}
+
+\subsection{Classifiers and Evaluation}
+
+Each subset is tested with two classifiers: an SVM \cite{Cortes1995} and a Random Forest with 200 trees, using scikit-learn \cite{Pedregosa2011}. The selection methods only use the train and validation sets. The final models are trained on 500 hands per class and tested on the 66,000 test hands. To measure the variability, we split the test set into ten groups of different people and report the mean and standard deviation of the accuracy over these groups. To check that a difference is not due to chance, we use a Wilcoxon signed-rank test \cite{Wilcoxon1945} on the ten groups. The code is available in our repository.\footnote{\url{https://github.com/ahmedshiin/research-methodology20262027}}
+
+% =====================================================================
+\section{\uppercase{Results}}
+\label{sec:results}
+
+\subsection{Accuracy}
+
+Table~\ref{tab:results} and Figure~\ref{fig:accuracy} show the results.
+
+\begin{table*}[t]
+\caption{Test accuracy (\%, mean $\pm$ standard deviation over ten groups of test users) for $k$ landmarks.}\label{tab:results}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+ & \multicolumn{3}{c|}{SVM} & \multicolumn{3}{c|}{Random Forest} \\
+\hline
+Method & $k=4$ & $k=6$ & $k=8$ & $k=4$ & $k=6$ & $k=8$ \\
+\hline
+Random & 78.8 $\pm$ 0.6 & 86.8 $\pm$ 0.7 & 88.2 $\pm$ 0.7 & 76.6 $\pm$ 0.6 & 83.7 $\pm$ 0.6 & 84.4 $\pm$ 0.7 \\
+Mutual information & 69.8 $\pm$ 1.1 & 86.6 $\pm$ 0.7 & 87.2 $\pm$ 0.7 & 67.7 $\pm$ 0.7 & 85.2 $\pm$ 0.8 & 85.8 $\pm$ 0.7 \\
+RF importance & 83.5 $\pm$ 0.8 & 91.1 $\pm$ 0.7 & 93.1 $\pm$ 0.6 & 81.9 $\pm$ 0.8 & 89.2 $\pm$ 0.7 & 92.0 $\pm$ 0.6 \\
+Manual \cite{GilMartin2025} & 79.0 $\pm$ 1.0 & 92.3 $\pm$ 0.7 & -- & 78.0 $\pm$ 1.0 & 91.5 $\pm$ 0.7 & -- \\
+Greedy forward & 90.0 $\pm$ 0.8 & 93.6 $\pm$ 0.6 & 94.7 $\pm$ 0.6 & 88.5 $\pm$ 0.8 & 92.0 $\pm$ 0.5 & 92.6 $\pm$ 0.6 \\
+\hline
+All 21 landmarks & \multicolumn{3}{c|}{94.6 $\pm$ 0.6} & \multicolumn{3}{c|}{92.7 $\pm$ 0.6} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig_accuracy_vs_k.pdf}
+  \caption{Test accuracy as a function of the number of landmarks. The dashed line is the accuracy with all 21 landmarks.}
+  \label{fig:accuracy}
+\end{figure*}
+
+Greedy forward selection is the best method in all cases. With eight landmarks, it reaches the same accuracy as all 21 landmarks (94.7\% vs.\ 94.6\% with the SVM). With four landmarks, it is 11 points more accurate than the manual selection with the SVM (90.0\% vs.\ 79.0\%) and 10.6 points with the Random Forest. With six landmarks, the difference is small (1.25 and 0.5 points). All these differences are statistically significant ($p=0.002$). The greedy subsets were selected with the SVM but also work best with the Random Forest.
+
+Two results are surprising. First, the manual subset with four landmarks is not better than random subsets with the SVM (79.0\% vs.\ 78.8\%, $p=0.375$). Second, mutual information is clearly worse than random subsets with four landmarks (about 9 points lower).
+
+\subsection{Selected Landmarks}
+
+Figure~\ref{fig:hands} shows the four landmarks chosen by each method. The greedy selection takes one landmark on four different fingers. The Random Forest and the manual selection cover three fingers, and mutual information only two. Methods that cover more fingers are more accurate. When the greedy selection adds a fifth landmark, it chooses the ring fingertip, so that every finger is covered; after that, adding more landmarks improves the validation accuracy by less than 3 points.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig_hand_subsets.pdf}
+  \caption{Four landmarks selected by each method (red), on a schematic hand.}
+  \label{fig:hands}
+\end{figure*}
+
+% =====================================================================
+\section{\uppercase{Discussion}}
+\label{sec:discussion}
+
+\textbf{H1 is confirmed.} Automatic selection is more accurate than manual selection, especially when very few landmarks are used.
+
+\textbf{H2 is confirmed.} The manual four-landmark subset includes the wrist, which is always at $(0,0)$ after normalization. It therefore contains only three useful landmarks, which explains why it does not beat random subsets. For static gestures, what matters is to have information on every finger. For example, the greedy method chooses the little finger second, while \cite{GilMartin2025} did not use it because it moves little in dynamic gestures. Static gestures such as ``rock'' or ``call'' are precisely recognized by this finger.
+
+\textbf{Why mutual information fails.} This method scores each landmark separately. It selects neighboring points on the middle and ring fingers, which give almost the same information, and no point on the thumb. This is a known weakness of filter methods \cite{Guyon2003}: a landmark that is not very useful alone can be very useful together with others.
+
+\textbf{Limitations.} We did not tune the classifiers, we ran the selection only once, we did not know whether each hand is a left or a right hand, and we only compared with dynamic gestures through the results of \cite{GilMartin2025}, not with our own experiments.
+
+% =====================================================================
+\section{\uppercase{Conclusions}}
+\label{sec:conclusion}
+
+We showed that choosing MediaPipe landmarks automatically works better than choosing them by hand for static gestures. Eight well-chosen landmarks are enough to reach the accuracy of the full hand, and the best small subsets contain one landmark per finger. In future work, we would like to repeat the selection several times, tune the classifiers, and apply the same method to dynamic gestures.
+
+\bibliographystyle{apalike}
+{\small
+\bibliography{references}}
+
+\end{document}

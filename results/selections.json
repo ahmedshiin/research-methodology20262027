@@ -1,0 +1,299 @@
+{
+  "mi_scores": {
+    "wrist": 0.00038342272925007137,
+    "thumb_cmc": 1.3119481740409404,
+    "thumb_mcp": 1.3302157859790182,
+    "thumb_ip": 1.4258369952432552,
+    "thumb_tip": 1.4279322946403807,
+    "index_mcp": 1.2255285458509717,
+    "index_pip": 1.5498948113619018,
+    "index_dip": 1.7032212458308176,
+    "index_tip": 1.7579923621753384,
+    "middle_mcp": 1.285626549604515,
+    "middle_pip": 1.7501176295893468,
+    "middle_dip": 1.8910352534311858,
+    "middle_tip": 1.827032023711546,
+    "ring_mcp": 1.4390141312158846,
+    "ring_pip": 1.6770787193071017,
+    "ring_dip": 1.9149599642877484,
+    "ring_tip": 1.9071306166743938,
+    "pinky_mcp": 1.388603772779026,
+    "pinky_pip": 1.533020568729468,
+    "pinky_dip": 1.688765110353149,
+    "pinky_tip": 1.770682222523018
+  },
+  "rf_scores": {
+    "wrist": 0.0,
+    "thumb_cmc": 0.05013790695728143,
+    "thumb_mcp": 0.04959174405010104,
+    "thumb_ip": 0.06122628282356703,
+    "thumb_tip": 0.07243171886375463,
+    "index_mcp": 0.02572597491127088,
+    "index_pip": 0.038460398926227865,
+    "index_dip": 0.06169879933793689,
+    "index_tip": 0.07679853884823357,
+    "middle_mcp": 0.0211257353048853,
+    "middle_pip": 0.035440180673640916,
+    "middle_dip": 0.05593362675034228,
+    "middle_tip": 0.061495264217385576,
+    "ring_mcp": 0.032811059514951835,
+    "ring_pip": 0.03486782912071797,
+    "ring_dip": 0.052662201585778716,
+    "ring_tip": 0.060265621325849096,
+    "pinky_mcp": 0.03882443685458553,
+    "pinky_pip": 0.04262395354535627,
+    "pinky_dip": 0.055943451278886294,
+    "pinky_tip": 0.0719352751092469
+  },
+  "greedy_order": [
+    "middle_tip",
+    "pinky_tip",
+    "index_dip",
+    "thumb_tip",
+    "ring_tip",
+    "pinky_mcp",
+    "thumb_cmc",
+    "index_mcp"
+  ],
+  "greedy_val_acc": [
+    0.3615151515151515,
+    0.6787878787878788,
+    0.7983333333333333,
+    0.8772727272727273,
+    0.9062121212121212,
+    0.9222727272727272,
+    0.9304545454545454,
+    0.9328787878787879
+  ],
+  "subsets": {
+    "all_k21": [
+      "wrist",
+      "thumb_cmc",
+      "thumb_mcp",
+      "thumb_ip",
+      "thumb_tip",
+      "index_mcp",
+      "index_pip",
+      "index_dip",
+      "index_tip",
+      "middle_mcp",
+      "middle_pip",
+      "middle_dip",
+      "middle_tip",
+      "ring_mcp",
+      "ring_pip",
+      "ring_dip",
+      "ring_tip",
+      "pinky_mcp",
+      "pinky_pip",
+      "pinky_dip",
+      "pinky_tip"
+    ],
+    "mi_k4": [
+      "ring_dip",
+      "ring_tip",
+      "middle_dip",
+      "middle_tip"
+    ],
+    "rf_k4": [
+      "index_tip",
+      "thumb_tip",
+      "pinky_tip",
+      "index_dip"
+    ],
+    "greedy_k4": [
+      "middle_tip",
+      "pinky_tip",
+      "index_dip",
+      "thumb_tip"
+    ],
+    "manual_k4": [
+      "wrist",
+      "thumb_tip",
+      "index_tip",
+      "middle_tip"
+    ],
+    "random#0_k4": [
+      "thumb_mcp",
+      "index_tip",
+      "ring_mcp",
+      "pinky_pip"
+    ],
+    "random#1_k4": [
+      "wrist",
+      "index_dip",
+      "ring_tip",
+      "pinky_pip"
+    ],
+    "random#2_k4": [
+      "thumb_ip",
+      "middle_tip",
+      "pinky_mcp",
+      "pinky_dip"
+    ],
+    "random#3_k4": [
+      "thumb_ip",
+      "index_mcp",
+      "index_dip",
+      "ring_tip"
+    ],
+    "random#4_k4": [
+      "index_mcp",
+      "middle_mcp",
+      "middle_dip",
+      "middle_tip"
+    ],
+    "mi_k6": [
+      "ring_dip",
+      "ring_tip",
+      "middle_dip",
+      "middle_tip",
+      "pinky_tip",
+      "index_tip"
+    ],
+    "rf_k6": [
+      "index_tip",
+      "thumb_tip",
+      "pinky_tip",
+      "index_dip",
+      "middle_tip",
+      "thumb_ip"
+    ],
+    "greedy_k6": [
+      "middle_tip",
+      "pinky_tip",
+      "index_dip",
+      "thumb_tip",
+      "ring_tip",
+      "pinky_mcp"
+    ],
+    "manual_k6": [
+      "wrist",
+      "thumb_tip",
+      "index_tip",
+      "middle_tip",
+      "ring_tip",
+      "pinky_tip"
+    ],
+    "random#0_k6": [
+      "thumb_ip",
+      "index_pip",
+      "index_dip",
+      "middle_tip",
+      "ring_tip",
+      "pinky_dip"
+    ],
+    "random#1_k6": [
+      "thumb_cmc",
+      "thumb_mcp",
+      "middle_pip",
+      "middle_tip",
+      "ring_pip",
+      "pinky_pip"
+    ],
+    "random#2_k6": [
+      "thumb_mcp",
+      "thumb_ip",
+      "index_mcp",
+      "middle_mcp",
+      "ring_mcp",
+      "pinky_tip"
+    ],
+    "random#3_k6": [
+      "index_dip",
+      "middle_pip",
+      "ring_mcp",
+      "ring_tip",
+      "pinky_dip",
+      "pinky_tip"
+    ],
+    "random#4_k6": [
+      "thumb_ip",
+      "thumb_tip",
+      "index_mcp",
+      "index_dip",
+      "ring_mcp",
+      "pinky_tip"
+    ],
+    "mi_k8": [
+      "ring_dip",
+      "ring_tip",
+      "middle_dip",
+      "middle_tip",
+      "pinky_tip",
+      "index_tip",
+      "middle_pip",
+      "index_dip"
+    ],
+    "rf_k8": [
+      "index_tip",
+      "thumb_tip",
+      "pinky_tip",
+      "index_dip",
+      "middle_tip",
+      "thumb_ip",
+      "ring_tip",
+      "pinky_dip"
+    ],
+    "greedy_k8": [
+      "middle_tip",
+      "pinky_tip",
+      "index_dip",
+      "thumb_tip",
+      "ring_tip",
+      "pinky_mcp",
+      "thumb_cmc",
+      "index_mcp"
+    ],
+    "random#0_k8": [
+      "wrist",
+      "thumb_mcp",
+      "thumb_ip",
+      "index_dip",
+      "middle_mcp",
+      "ring_mcp",
+      "pinky_pip",
+      "pinky_tip"
+    ],
+    "random#1_k8": [
+      "index_mcp",
+      "middle_mcp",
+      "middle_pip",
+      "middle_dip",
+      "ring_mcp",
+      "ring_tip",
+      "pinky_mcp",
+      "pinky_pip"
+    ],
+    "random#2_k8": [
+      "thumb_cmc",
+      "index_pip",
+      "index_dip",
+      "middle_mcp",
+      "middle_dip",
+      "ring_pip",
+      "ring_dip",
+      "pinky_pip"
+    ],
+    "random#3_k8": [
+      "thumb_cmc",
+      "thumb_ip",
+      "thumb_tip",
+      "index_pip",
+      "index_tip",
+      "middle_mcp",
+      "pinky_mcp",
+      "pinky_tip"
+    ],
+    "random#4_k8": [
+      "thumb_cmc",
+      "thumb_ip",
+      "thumb_tip",
+      "index_mcp",
+      "index_pip",
+      "ring_tip",
+      "pinky_pip",
+      "pinky_tip"
+    ]
+  }
+}

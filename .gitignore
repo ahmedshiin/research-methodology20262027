@@ -1,0 +1,7 @@
+data/
+*.npz
+.ipynb_checkpoints/
+__pycache__/
+
+results_quick/
+CLAUDE.md

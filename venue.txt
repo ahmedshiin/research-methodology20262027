@@ -1,42 +1,25 @@
-TARGET VENUE
-============
+VENUE
+=====
 ICAART - International Conference on Agents and Artificial Intelligence
-Next edition: ICAART 2028 (the ICAART 2027 submission deadline, 15 September 2026, has passed).
-Publisher: SCITEPRESS (proceedings with ISBN and DOI), sponsored by INSTICC.
-Template: SCITEPRESS conference template (LaTeX, Overleaf).
+(SCITEPRESS, sponsored by INSTICC).
 
 TRACK
 =====
-Area 2: Artificial Intelligence
-Relevant listed sub-topics: Vision and Perception, Data Science, Explainable Artificial Intelligence.
-Paper type: Regular Paper (completed and validated research).
+Area 2: Artificial Intelligence (sub-topic: Vision and Perception).
 
 HOW THE VENUE WAS DISCOVERED
 ============================
-Our work extends Gil-Martin et al. (2025), "Hand Gesture Recognition Using MediaPipe
-Landmarks and Deep Learning Networks", published in the Proceedings of ICAART 2025
-(Volume 3, pp. 24-30, DOI: 10.5220/0013053500003890). Our study addresses a limitation of
-that paper (manual landmark selection) and follows one of its stated future directions
-(applying the framework to datasets with a wider variety of gestures). Submitting to the
-venue where the original work was published makes our contribution directly relevant to
-its audience.
+Our work builds on Gil-Martin et al. (2025), "Hand Gesture Recognition Using MediaPipe
+Landmarks and Deep Learning Networks", published at ICAART 2025 (DOI: 10.5220/0013053500003890).
+We address one of its limitations (landmarks chosen by hand) and one of its future directions
+(datasets with more varied gestures), so the venue of the original paper is the natural place
+for our contribution.
 
 HOW REPUTATION AND RELEVANCE WERE VERIFIED
 ==========================================
-1. Ranking: ICAART is ranked B in the ICORE (formerly CORE) conference ranking, defined as
-   "good to very good conference, and well regarded in a discipline area".
-   Checked on the official ICORE portal: https://portal.core.edu.au/conf-ranks/
-2. Longevity: established conference series (17th edition in 2025).
-3. Scope: the official call for papers (https://icaart.scitevents.org/CallForPapers.aspx)
-   covers learning and perception within its Artificial Intelligence area, which matches
-   our topic (feature selection for vision-based hand gesture recognition).
-4. Publication standards: peer-reviewed full papers, proceedings indexed with ISBN and
-   DOIs (SCITEPRESS is a member of CrossRef).
-
-ALTERNATIVE CONSIDERED
-======================
-ICPRAM - International Conference on Pattern Recognition Applications and Methods
-(SCITEPRESS, same template). Area 1 "Theory and Methods" explicitly lists "Feature
-Extraction, Feature Selection and Dimensionality Reduction", which closely matches our
-topic. It was not retained because it is ranked C in ICORE (vs. B for ICAART), and because
-ICAART is the venue of the paper our work builds upon.
+- Reputation: ICAART is ranked B in the ICORE (formerly CORE) conference ranking, checked on
+  https://portal.core.edu.au/conf-ranks/. It is a long-running series (17th edition in 2025)
+  with peer-reviewed proceedings published with DOIs by SCITEPRESS.
+- Relevance: the call for papers (https://icaart.scitevents.org/CallForPapers.aspx) lists
+  Vision and Perception in its Artificial Intelligence area, which matches our topic
+  (landmark selection for vision-based hand gesture recognition).

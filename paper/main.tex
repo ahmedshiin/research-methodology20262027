@@ -16,6 +16,10 @@
 \usepackage{url}
 \usepackage{SCITEPRESS}     % Please add other packages that you may need BEFORE the SCITEPRESS.sty package.
 
+% Let LaTeX put the wide table and figures together at the top of a page.
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.9}
+
 \begin{document}
 
 \title{One Landmark per Finger: Selecting MediaPipe Hand Landmarks for Static Gesture Recognition}
@@ -124,6 +128,13 @@ All 21 landmarks & \multicolumn{3}{c|}{94.6 $\pm$ 0.6} & \multicolumn{3}{c|}{92.
   \label{fig:accuracy}
 \end{figure*}
 
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig_hand_subsets.pdf}
+  \caption{Four landmarks selected by each method (red), on a schematic hand.}
+  \label{fig:hands}
+\end{figure*}
+
 Greedy forward selection is the best method in all cases. With eight landmarks, it reaches the same accuracy as all 21 landmarks (94.7\% vs.\ 94.6\% with the SVM). With four landmarks, it is 11 points more accurate than the manual selection with the SVM (90.0\% vs.\ 79.0\%) and 10.6 points with the Random Forest. With six landmarks, the difference is small (1.25 and 0.5 points). All these differences are statistically significant ($p=0.002$). The greedy subsets were selected with the SVM but also work best with the Random Forest.
 
 Two results are surprising. First, the manual subset with four landmarks is not better than random subsets with the SVM (79.0\% vs.\ 78.8\%, $p=0.375$). Second, mutual information is clearly worse than random subsets with four landmarks (about 9 points lower).
@@ -131,13 +142,6 @@ Two results are surprising. First, the manual subset with four landmarks is not 
 \subsection{Selected Landmarks}
 
 Figure~\ref{fig:hands} shows the four landmarks chosen by each method. The greedy selection takes one landmark on four different fingers. The Random Forest and the manual selection cover three fingers, and mutual information only two. In our experiments, the subsets that cover more fingers tend to be more accurate. Covering every finger is not sufficient, however: one random six-landmark subset covers the five fingers, mostly with points at the base of the fingers, and reaches only 80.7\% with the SVM. When the greedy selection adds a fifth landmark, it chooses the ring fingertip, so that every finger is covered; after that, adding more landmarks improves the validation accuracy by less than 3 points.
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.85\textwidth]{figures/fig_hand_subsets.pdf}
-  \caption{Four landmarks selected by each method (red), on a schematic hand.}
-  \label{fig:hands}
-\end{figure*}
 
 % =====================================================================
 \section{\uppercase{Discussion}}
@@ -155,7 +159,7 @@ Figure~\ref{fig:hands} shows the four landmarks chosen by each method. The greed
 \section{\uppercase{Conclusions}}
 \label{sec:conclusion}
 
-We studied whether an automatic selection of MediaPipe landmarks can replace the manual choice of \cite{GilMartin2025}, and which landmarks matter for static gestures. On the 33 classes of HaGRIDv2, greedy forward selection was the best method in all cases: eight landmarks reach the accuracy of the full hand (94.7\% vs.\ 94.6\% with the SVM), and with four landmarks it is 11 points more accurate than the manual choice. This confirms H1, although only for the wrapper method, since mutual information was even worse than random subsets with four landmarks. H2 is also confirmed: the wrist gives no information after normalization, and the best small subsets place one landmark near the tip of each finger. In future work, we would like to test this pattern directly (for example, the five fingertips against five landmarks on fewer fingers), repeat the selection several times, tune the classifiers, and apply the same method to dynamic gestures.
+We studied whether an automatic selection of MediaPipe landmarks can replace the manual choice of \cite{GilMartin2025}, and which landmarks matter for static gestures. On the 33 classes of HaGRIDv2, greedy forward selection was the best method in all cases: eight landmarks reach the accuracy of the full hand (94.7\% vs.\ 94.6\% with the SVM), and with four landmarks it is 11 points more accurate than the manual choice. This confirms H1, although only for the wrapper method, since mutual information was even worse than random subsets with four landmarks. H2 is also confirmed: the wrist gives no information after normalization, and the best small subsets we found place one landmark near the tip of each finger. In future work, we would like to test this pattern directly (for example, the five fingertips against five landmarks on fewer fingers), repeat the selection several times, tune the classifiers, and apply the same method to dynamic gestures.
 
 \bibliographystyle{apalike}
 {\small
